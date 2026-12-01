@@ -1,4 +1,4 @@
-import { getRuntimeConfig } from "../../runtimeConfig";
+import { getOptionalRuntimeConfig, getRuntimeConfig } from "../../runtimeConfig";
 
 export const API_URL = getRuntimeConfig("VITE_API_URL", "https://api.imagery.hotosm.org");
 
@@ -9,7 +9,10 @@ export const PMTILES_URL = getRuntimeConfig(
 );
 
 // The pmtiles:// scheme is handled by the protocol registered in main.tsx.
-export const PMTILES_SOURCE_URL = `pmtiles://${PMTILES_URL}`;
+// Benchmark (#352): VITE_FOOTPRINTS_TILEJSON_URL swaps the footprint source for
+// live tiles from a TileJSON endpoint (e.g. Martin), same `globalcoverage` layer.
+export const PMTILES_SOURCE_URL =
+  getOptionalRuntimeConfig("VITE_FOOTPRINTS_TILEJSON_URL") ?? `pmtiles://${PMTILES_URL}`;
 
 export const PMTILES_SOURCE_LAYER = "globalcoverage";
 
