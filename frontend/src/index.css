@@ -14,6 +14,18 @@ body {
   height: 100dvh;
 }
 
+/* Persistent notice for unofficial deployments (see DemoBanner.tsx). */
+.oam-demo-banner {
+  background: #fde68a;
+  color: #451a03;
+  border-bottom: 1px solid #b45309;
+  padding: 6px 16px;
+  font:
+    500 13px/1.4 system-ui,
+    sans-serif;
+  text-align: center;
+}
+
 /* Disambiguation popup. Popup contents are built in Map.tsx and
  * injected via setDOMContent, so these globals are the only way to
  * style them. */

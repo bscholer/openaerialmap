@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { ANNOUNCEMENT_URL } from "./browse/utils/constants";
 import { appUrl } from "./appUrl";
 import { HANKO_URL } from "./auth";
+import DemoBanner from "./DemoBanner";
 
 // Keep these tabs aligned with backend/uploader-api/app/templates/layout.html.
 
@@ -49,6 +50,9 @@ export default function SiteHeader() {
 
   return (
     <>
+      {/* Renders nothing unless VITE_DEMO_BANNER is set. */}
+      <DemoBanner />
+
       {/* Renders nothing when there is no active announcement. */}
       <hot-announcement src={ANNOUNCEMENT_URL} storage-key="oam-announcement" />
 
